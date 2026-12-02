@@ -280,6 +280,66 @@ function SectionFeature({ section, fallbackTitle, fallbackText, id }) {
   );
 }
 
+function LeadershipMessages({ trusteeMessage, principalMessage }) {
+  const messages = [
+    {
+      key: 'trustee-message',
+      section: trusteeMessage,
+      title: "Trustees' Message",
+      author: 'Vidyamandir Society',
+      designation: 'Board of Trustees',
+      image: `${BASE_PHOTO}leader-trustee.jpg`,
+      href: '/about/vidyamandir-trust#trustee-message',
+      className: 'leadership-message-trustees',
+      fallbackText: 'Vidyamandir Society is committed to education, opportunity, and empowering future generations.',
+    },
+    {
+      key: 'principal-message',
+      section: principalMessage,
+      title: "Principal's Message",
+      author: 'College Principal',
+      designation: 'Z.F. Wadia Women’s College',
+      image: `${BASE_PHOTO}leader-principal.jpg`,
+      href: '/about/college/principals-message',
+      className: 'leadership-message-principal',
+      fallbackText: 'Our college community supports every student in discovering her voice, creativity, and academic purpose.',
+    },
+  ];
+
+  return (
+    <section className="leadership-messages" aria-label="Messages from college leadership">
+      <div className="leadership-message-grid">
+        {messages.map((message) => {
+          const metadata = parseJson(message.section?.metadata_json, {});
+          const author = metadata.author_name || message.author;
+          const description = plainText(metadata.quote_preview || message.section?.content_html || message.fallbackText);
+          const excerpt = description.length > 230 ? `${description.slice(0, 227).trimEnd()}…` : description;
+
+          return (
+            <article className={`leadership-message-card ${message.className}`} key={message.key}>
+              <img
+                className="leadership-message-photo"
+                src={message.section?.image_url || message.image}
+                alt={`${author}, ${message.title}`}
+                loading="lazy"
+              />
+              <h2 className="leadership-message-title">{message.section?.title || message.title}</h2>
+              <p className="leadership-message-excerpt">{excerpt}</p>
+              <a className="leadership-message-link" href={message.href}>
+                Read More <ChevronRight size={17} aria-hidden="true" />
+              </a>
+              <p className="leadership-message-author">
+                <strong>{author}</strong>
+                <span>{metadata.author_designation || message.designation}</span>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function CampusHero({ slides }) {
   const fallbackSlides = [
     { title: 'Campus facade', image_url: '/assets/hero-facade.jpg' },
@@ -730,6 +790,10 @@ function CollegeSite({ pageKey = 'home', initialData = null }) {
             </div>
           </div>
         </section>
+        <LeadershipMessages
+          trusteeMessage={data.trusteeMessage || sectionBySlug.get('trustee-message')}
+          principalMessage={data.principalMessage || sectionBySlug.get('principal-message')}
+        />
         <NoticeGallery site={data} />
         <ContentSection className="home-highlights" eyebrow="Explore the college" title="Everything you need to know" text="Find essential college information, academic resources, and campus updates.">
           <PageLinks links={[
