@@ -288,7 +288,8 @@ function LeadershipMessages({ trusteeMessage, principalMessage }) {
       title: "Trustees' Message",
       author: 'Board of Trustees',
       designation: 'Vidyamandir Society, Surat',
-      image: `${BASE_PHOTO}leader-trustee.jpg`,
+      image: '/assets/leader-trustee.jpg',
+      seedImageName: 'leader-trustee.jpg',
       href: '/about/vidyamandir-trust#trustee-message',
       className: 'leadership-message-trustees',
       fallbackText: 'Education is the truest foundation of women’s dignity and societal progress. Guided by Strishiksha Jagtaarini, we empower young women with knowledge, character, and self-reliance.',
@@ -299,7 +300,8 @@ function LeadershipMessages({ trusteeMessage, principalMessage }) {
       title: "Principal's Message",
       author: 'Dr. Principal (I/C)',
       designation: "Principal, Z.F. Wadia Women's College & N.K. Jhota College",
-      image: `${BASE_PHOTO}leader-principal.jpg`,
+      image: '/assets/leader-principal.jpg',
+      seedImageName: 'leader-principal.jpg',
       href: '/about/college/principals-message',
       className: 'leadership-message-principal',
       fallbackText: 'At Z.F. Wadia Women’s College, we mentor every young woman to achieve academic distinction, critical inquiry, and professional readiness rooted in timeless ethical values.',
@@ -314,12 +316,14 @@ function LeadershipMessages({ trusteeMessage, principalMessage }) {
           const author = metadata.author_name || message.author;
           const description = plainText(metadata.quote_preview || message.section?.content_html || message.fallbackText);
           const excerpt = description.length > 230 ? `${description.slice(0, 227).trimEnd()}…` : description;
+          const sectionImage = message.section?.image_url;
+          const image = sectionImage?.endsWith(message.seedImageName) ? message.image : sectionImage || message.image;
 
           return (
             <article className={`leadership-message-card ${message.className}`} key={message.key}>
               <img
                 className="leadership-message-photo"
-                src={message.section?.image_url || message.image}
+                src={image}
                 alt={`${author}, ${message.title}`}
                 loading="lazy"
               />
