@@ -611,12 +611,12 @@ function HomeFacilities({ gallery }) {
     item.show_in_infra && item.is_published !== false && item.media_type !== 'reel' && item.media_type !== 'video' && (item.thumbnail_url || item.media_url)
   );
   const fallbackFacilities = [
-    { title: 'Canteen', media_url: '/assets/facility-canteen.jpg' },
+    { title: 'Laboratory', media_url: '/assets/facility-canteen.jpg' },
     { title: 'Auditorium', media_url: '/assets/facility-auditorium.jpg' },
-    { title: 'Classrooms', media_url: '/assets/facility-classrooms.jpg' },
-    { title: 'Sports ground', media_url: '/assets/facility-sports-ground.jpg' },
-    { title: 'College building', media_url: '/assets/facility-building.jpg' },
-    { title: 'Campus garden', media_url: '/assets/facility-garden.jpg' },
+    { title: 'Class Room', media_url: '/assets/facility-classrooms.jpg' },
+    { title: 'Play Ground', media_url: '/assets/facility-sports-ground.jpg' },
+    { title: 'Hostel', media_url: '/assets/facility-building.jpg' },
+    { title: 'Campus', media_url: '/assets/facility-garden.jpg' },
   ];
   const facilities = [
     ...configuredFacilities,
@@ -634,10 +634,9 @@ function HomeFacilities({ gallery }) {
         </div>
         <div className="home-facilities-grid">
           {facilities.map((facility, index) => (
-            <article className="home-facility-card" key={facility.id || `${facility.title}-${index}`}>
+            <article className="home-facility-card" key={facility.id || `${facility.title}-${index}`} tabIndex={0}>
               <img src={slideImageUrl(facility.thumbnail_url || facility.media_url)} alt={facility.title} loading="lazy" />
               <span className="home-facility-label">
-                <small>{String(index + 1).padStart(2, '0')}</small>
                 <strong>{facility.title}</strong>
               </span>
             </article>
