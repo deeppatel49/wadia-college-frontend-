@@ -902,7 +902,7 @@ function CollegeSite({ pageKey = 'home', initialData = null }) {
               <a className="inline-link" href="/about/vidyamandir-trust">Discover our story <ArrowUpRight size={15} /></a>
             </div>
             <div className="welcome-image">
-              <img src={`${BASE_PHOTO}hero-facade.jpg`} alt="Campus of Z.F. Wadia College" fetchPriority="high" />
+              <img src="/assets/welcome-campus.jpg" alt="Historic campus building and lawn" fetchPriority="high" />
               <span className="image-caption"><Landmark size={14} /> A place to learn and belong</span>
             </div>
           </div>
