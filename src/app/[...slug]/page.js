@@ -29,13 +29,13 @@ export async function generateMetadata({ params }) {
       type: 'website',
       locale: 'en_IN',
       siteName: "Z.F. Wadia Women's College",
-      images: [{ url: '/uploads/seed/hero-facade.jpg', alt: 'Z.F. Wadia College campus' }],
+      images: [{ url: '/assets/hero-facade.jpg', alt: 'Z.F. Wadia College campus in Surat' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${route.title} | Z.F. Wadia College`,
       description: route.description,
-      images: ['/uploads/seed/hero-facade.jpg'],
+      images: ['/assets/hero-facade.jpg'],
     },
   };
 }
