@@ -541,6 +541,22 @@ img { display: block; max-width: 100%; }
 .live-update-controls button, .live-update-controls > a { width: 27px; height: 27px; display: grid; place-items: center; padding: 0; color: var(--wine); border: 1px solid #e6d9d4; background: #fff; cursor: pointer; transition: color .18s, background .18s, border-color .18s; }
 .live-update-controls button:hover, .live-update-controls > a:hover { color: #fff; border-color: var(--wine); background: var(--wine); }
 .live-update-controls > a { margin-left: 3px; }
+.welcome-popup-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: #101426b8; backdrop-filter: blur(7px); animation: welcome-popup-fade .22s ease-out both; }
+.welcome-popup { position: relative; isolation: isolate; width: min(580px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: clamp(34px, 6vw, 54px) clamp(24px, 6vw, 58px) clamp(28px, 5vw, 44px); color: var(--ink); border: 1px solid #d7b26a88; border-radius: 16px; background: linear-gradient(145deg, #fffdfa, #f8f2e9); box-shadow: 0 28px 90px #070a1a66, inset 0 1px 0 #fff; text-align: center; }
+.welcome-popup::before { position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--wine), var(--gold), var(--navy)); content: ''; }
+.welcome-popup::after { position: absolute; z-index: -1; top: -62px; right: -44px; width: 164px; height: 164px; border: 1px solid #d7b26a50; border-radius: 50%; box-shadow: inset 0 0 0 13px #d7b26a0b, inset 0 0 0 28px #d7b26a09; content: ''; pointer-events: none; }
+.welcome-popup-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; display: grid; place-items: center; color: #57515a; border: 1px solid #e8e0d8; border-radius: 50%; background: #fff; cursor: pointer; transition: color .18s, border-color .18s, background .18s; }
+.welcome-popup-close:hover { color: var(--wine); border-color: #d7b26a; background: #fffaf0; }
+.welcome-popup-mark { width: 60px; height: 60px; display: grid; place-items: center; margin: 0 auto 15px; color: var(--wine); border: 1px solid #d7b26a; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 5px #fbf8f1, 0 7px 20px #4c34220d; }
+.welcome-popup-kicker { margin: 0 0 11px; color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.welcome-popup h2 { max-width: 470px; margin: 0 auto; color: #25253b; font-family: var(--serif); font-size: clamp(24px, 4vw, 35px); font-weight: 700; letter-spacing: -.015em; line-height: 1.18; text-wrap: balance; }
+.welcome-popup h2 span { color: #a77a31; padding-inline: .12em; }
+.welcome-popup-motto { width: fit-content; max-width: 100%; margin: 19px auto 0; padding: 12px 10px 0; color: #916b28; border-top: 1px solid #d7b26a99; font-family: "Noto Sans Gujarati", "Nirmala UI", var(--sans); font-size: clamp(27px, 5vw, 38px); font-weight: 800; line-height: 1.4; text-shadow: 0 1px #fff; }
+.welcome-popup-trust { margin: 12px 0 0; color: #77727a; font-size: 10px; letter-spacing: .07em; }
+.welcome-popup-action { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 25px; padding: 0 20px; color: #fff; border: 1px solid var(--navy); border-radius: 4px; background: var(--navy); font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .18s, background .18s, border-color .18s; }
+.welcome-popup-action:hover { transform: translateY(-2px); border-color: var(--wine); background: var(--wine); }
+@keyframes welcome-popup-fade { from { opacity: 0; } to { opacity: 1; } }
+
 .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 32px; background: #10101ee8; }
 .lightbox-close { position: absolute; top: 20px; right: 20px; width: 42px; height: 42px; display: grid; place-items: center; color: #fff; border: 1px solid #ffffff55; background: transparent; cursor: pointer; }
 .lightbox figure { width: min(100%, 1100px); max-height: 90vh; margin: 0; }
@@ -605,6 +621,14 @@ img { display: block; max-width: 100%; }
   .hero-identity { padding: 18px 22px; gap: 9px; }
   .hero .hero-college-name { font-size: clamp(21px, 5vw, 30px); line-height: 1.2; }
   .hero-motto { padding-top: 7px; font-size: clamp(23px, 6.2vw, 33px); }
+  .welcome-popup-backdrop { padding: 16px; }
+  .welcome-popup { max-height: calc(100vh - 32px); padding: 38px 23px 30px; border-radius: 13px; }
+  .welcome-popup-close { top: 12px; right: 12px; width: 35px; height: 35px; }
+  .welcome-popup-mark { width: 54px; height: 54px; margin-bottom: 12px; }
+  .welcome-popup-kicker { font-size: 9px; }
+  .welcome-popup h2 { max-width: 420px; font-size: clamp(22px, 5.5vw, 28px); }
+  .welcome-popup-motto { margin-top: 15px; font-size: clamp(24px, 6.2vw, 30px); }
+  .welcome-popup-action { margin-top: 20px; }
   .hero-arrows { padding-inline: 10px; }
   .hero-arrows button { width: 36px; height: 36px; }
   .hero-indicators { bottom: 17px; }

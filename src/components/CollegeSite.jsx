@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -796,9 +796,67 @@ function InfoFeature({ section, fallbackTitle, fallbackText, eyebrow }) {
   );
 }
 
+function CollegeWelcomePopup({ onClose }) {
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = dialogRef.current?.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!dialogRef.current.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      if (previousFocus instanceof HTMLElement && previousFocus !== document.body) previousFocus.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <div className="welcome-popup-backdrop" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section ref={dialogRef} className="welcome-popup" role="dialog" aria-modal="true" aria-labelledby="welcome-popup-title" aria-describedby="welcome-popup-motto">
+        <button ref={closeButtonRef} className="welcome-popup-close" type="button" onClick={onClose} aria-label="Close welcome popup"><X size={19} /></button>
+        <span className="welcome-popup-mark" aria-hidden="true"><GraduationCap size={27} /></span>
+        <p className="welcome-popup-kicker">Welcome to Surat</p>
+        <h2 id="welcome-popup-title">Z.F. Wadia Women's College <span>&amp;</span> N.K. Jhota College of Commerce and Arts</h2>
+        <p id="welcome-popup-motto" className="welcome-popup-motto" lang="gu">સ્ત્રીશિક્ષા જગતારિણી</p>
+        <p className="welcome-popup-trust">Vidyamandir Society · Surat, Gujarat</p>
+        <button className="welcome-popup-action" type="button" onClick={onClose}>Explore the college <ArrowRight size={16} /></button>
+      </section>
+    </div>
+  );
+}
+
 function CollegeSite({ pageKey = 'home', initialData = null }) {
   const [site, setSite] = useState(initialData);
   const [activeGallery, setActiveGallery] = useState(null);
+  const [welcomePopupOpen, setWelcomePopupOpen] = useState(false);
+  const closeWelcomePopup = useCallback(() => setWelcomePopupOpen(false), []);
 
   useEffect(() => {
     if (initialData) return undefined;
@@ -813,6 +871,18 @@ function CollegeSite({ pageKey = 'home', initialData = null }) {
       .catch((error) => { if (active) console.error('[Website] Unable to load college content:', error); });
     return () => { active = false; };
   }, [initialData]);
+
+  useEffect(() => {
+    const storageKey = 'wadia-college-welcome-popup-seen';
+    try {
+      if (window.sessionStorage.getItem(storageKey)) return;
+      window.sessionStorage.setItem(storageKey, 'true');
+      setWelcomePopupOpen(true);
+    } catch (error) {
+      console.error('[Website] Unable to save welcome popup session state:', error);
+      setWelcomePopupOpen(true);
+    }
+  }, []);
 
   const data = site || {};
   const settings = data.settings || {};
@@ -1050,6 +1120,7 @@ function CollegeSite({ pageKey = 'home', initialData = null }) {
       </main>
       <Footer settings={settings} collegeInfo={collegeInfo} contactInfo={contactInfo} />
       <SocialRail settings={settings} />
+      {welcomePopupOpen && <CollegeWelcomePopup onClose={closeWelcomePopup} />}
       {activeGallery && <div className="lightbox" role="dialog" aria-modal="true" aria-label={activeGallery.title} onClick={() => setActiveGallery(null)}><button type="button" className="lightbox-close" onClick={() => setActiveGallery(null)} aria-label="Close image"><X size={22} /></button><figure onClick={(event) => event.stopPropagation()}><img src={activeGallery.media_url} alt={activeGallery.title} /><figcaption>{activeGallery.title}<small>{activeGallery.caption}</small></figcaption></figure></div>}
     </>
   );
