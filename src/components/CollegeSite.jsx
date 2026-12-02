@@ -175,7 +175,6 @@ function Header({ collegeInfo = {}, contactInfo = {}, navigation = [] }) {
           <div className="utility-links">
             <a href={`mailto:${contactInfo.email || collegeInfo.top_email || 'office@zfwadiacollege.ac.in'}`}><Mail size={13} /> {contactInfo.email || collegeInfo.top_email || 'College office'}</a>
             <a href={`tel:${(contactInfo.phone || collegeInfo.top_phone || '').replace(/[^\d+]/g, '')}`}><Phone size={13} /> {contactInfo.phone || collegeInfo.top_phone || 'Contact office'}</a>
-            <a className="utility-portal" href="/admin"><span>Staff portal</span><ArrowUpRight size={13} /></a>
           </div>
         </div>
       </div>
@@ -566,7 +565,7 @@ function Footer({ settings, collegeInfo, contactInfo }) {
           <div className="footer-socials">{socials.map((social) => <a href={social.url} key={social.platform} target="_blank" rel="noreferrer" aria-label={social.platform}>{social.platform.slice(0, 1)}</a>)}</div>
         </div>
         <div className="footer-column"><span className="footer-label">Explore</span><a href="/about/vidyamandir-trust">Our story</a><a href="/about/college/courses">Academics</a><a href="/student-corner">Student corner</a><a href="/campus-life">Campus life</a><a href="/achievements">Achievements</a></div>
-        <div className="footer-column"><span className="footer-label">Resources</span><a href="/student-corner/academic-calendar">Academic calendar</a><a href="/naac">NAAC & IQAC</a><a href="/vidya-e-magazine">Vidya E-Magazine</a><a href="/recruitment">Recruitment</a><a href="/admin">Admin portal</a></div>
+        <div className="footer-column"><span className="footer-label">Resources</span><a href="/student-corner/academic-calendar">Academic calendar</a><a href="/naac">NAAC & IQAC</a><a href="/vidya-e-magazine">Vidya E-Magazine</a><a href="/recruitment">Recruitment</a></div>
         <div className="footer-column footer-contact"><span className="footer-label">Find us</span><p><MapPin size={15} />{contactInfo.address || 'Athwalines, Surat, Gujarat, India'}</p><a href={`tel:${(contactInfo.phone || '').replace(/[^\d+]/g, '')}`}><Phone size={15} />{contactInfo.phone || collegeInfo.top_phone || 'College office'}</a><a href={`mailto:${email}`}><Mail size={15} />{email}</a><small>{contactInfo.office_hours || ''}</small></div>
       </div>
       <div className="footer-bottom"><div className="shell"><span>© {new Date().getFullYear()} {collegeInfo.copyright_text || CAMPUS_NAME}. All rights reserved.</span><span>Vidyamandir Society · Surat, Gujarat</span></div></div>
