@@ -875,9 +875,12 @@ function CollegeSite({ pageKey = 'home', initialData = null }) {
   useEffect(() => {
     const storageKey = 'wadia-college-welcome-popup-seen';
     try {
-      if (window.sessionStorage.getItem(storageKey)) return;
-      window.sessionStorage.setItem(storageKey, 'true');
-      setWelcomePopupOpen(true);
+      const navigation = window.performance.getEntriesByType('navigation')[0];
+      const isRefresh = navigation?.type === 'reload';
+      if (isRefresh || !window.sessionStorage.getItem(storageKey)) {
+        window.sessionStorage.setItem(storageKey, 'true');
+        setWelcomePopupOpen(true);
+      }
     } catch (error) {
       console.error('[Website] Unable to save welcome popup session state:', error);
       setWelcomePopupOpen(true);
