@@ -508,7 +508,14 @@ function CampusGallerySlider({ images }) {
     { title: 'Our campus', media_url: '/assets/hero-facade.jpg' },
     { title: 'Campus life', media_url: '/assets/campus-seminar.jpg' },
   ];
-  const slides = images.length ? images : fallbackImages;
+  const slides = images.length >= 2
+    ? images
+    : [
+      ...images,
+      ...fallbackImages.filter((fallback) => !images.some((image) =>
+        slideImageUrl(image.thumbnail_url || image.media_url) === slideImageUrl(fallback.media_url)
+      )).slice(0, 2 - images.length),
+    ];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -593,6 +600,47 @@ function NoticeGallery({ site }) {
             <CampusGallerySlider images={images} />
             <a className="text-link" href="/gallery">See campus life <ArrowRight size={14} /></a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomeFacilities({ gallery }) {
+  const configuredFacilities = gallery.filter((item) =>
+    item.show_in_infra && item.is_published !== false && item.media_type !== 'reel' && item.media_type !== 'video'
+  );
+  const fallbackFacilities = [
+    { title: 'Campus facade', media_url: '/assets/hero-facade.jpg' },
+    { title: 'College library', media_url: '/assets/infra-library.jpg' },
+    { title: 'Campus view', media_url: '/assets/hero-aerial.jpg' },
+    { title: 'Campus seminar', media_url: '/assets/campus-seminar.jpg' },
+    { title: 'Students on campus', media_url: '/assets/hero-students.jpg' },
+  ];
+  const facilities = [
+    ...configuredFacilities,
+    ...fallbackFacilities.filter((fallback) => !configuredFacilities.some((facility) =>
+      slideImageUrl(facility.thumbnail_url || facility.media_url) === slideImageUrl(fallback.media_url)
+    )),
+  ].slice(0, 6);
+
+  return (
+    <section className="home-facilities-section" aria-labelledby="home-facilities-title">
+      <div className="shell">
+        <div className="home-facilities-heading">
+          <span className="home-facilities-mark" aria-hidden="true"><Landmark size={17} /></span>
+          <h2 id="home-facilities-title">Infrastructure &amp; Facilities</h2>
+        </div>
+        <div className="home-facilities-grid">
+          {facilities.map((facility, index) => (
+            <article className="home-facility-card" key={facility.id || `${facility.title}-${index}`}>
+              <img src={slideImageUrl(facility.thumbnail_url || facility.media_url)} alt={facility.title} loading="lazy" />
+              <span className="home-facility-label">
+                <small>{String(index + 1).padStart(2, '0')}</small>
+                <strong>{facility.title}</strong>
+              </span>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -862,6 +910,7 @@ function CollegeSite({ pageKey = 'home', initialData = null }) {
           principalMessage={data.principalMessage || sectionBySlug.get('principal-message')}
         />
         <NoticeGallery site={data} />
+        <HomeFacilities gallery={gallery} />
         <ContentSection className="home-highlights" eyebrow="Explore the college" title="Everything you need to know" text="Find essential college information, academic resources, and campus updates.">
           <PageLinks links={[
             ['Academics', '/about/college/courses', 'Courses, fees, staff profiles, and the college prospectus.'],
