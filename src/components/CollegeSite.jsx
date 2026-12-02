@@ -731,7 +731,7 @@ function ContactForm({ contact }) {
 
 function Footer({ settings, collegeInfo, contactInfo }) {
   const socials = asArray(settings.social_links).filter((item) => item.active !== false);
-  const email = contactInfo.email || collegeInfo.top_email || 'office@zfwadiacollege.ac.in';
+  const email = 'wadiacollegesurat@gmail.com';
   const phone = '02612478061';
   const address = 'Athwalines, Jawaharlal Nehru Marg, Surat -395001';
   return (
