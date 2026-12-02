@@ -732,6 +732,8 @@ function ContactForm({ contact }) {
 function Footer({ settings, collegeInfo, contactInfo }) {
   const socials = asArray(settings.social_links).filter((item) => item.active !== false);
   const email = contactInfo.email || collegeInfo.top_email || 'office@zfwadiacollege.ac.in';
+  const phone = '02612478061';
+  const address = 'Athwalines, Jawaharlal Nehru Marg, Surat -395001';
   return (
     <footer className="site-footer">
       <div className="shell footer-main">
@@ -742,7 +744,7 @@ function Footer({ settings, collegeInfo, contactInfo }) {
         </div>
         <div className="footer-column"><span className="footer-label">Explore</span><a href="/about/vidyamandir-trust">Our story</a><a href="/about/college/courses">Academics</a><a href="/student-corner">Student corner</a><a href="/campus-life">Campus life</a><a href="/achievements">Achievements</a></div>
         <div className="footer-column"><span className="footer-label">Resources</span><a href="/student-corner/academic-calendar">Academic calendar</a><a href="/naac">NAAC & IQAC</a><a href="/vidya-e-magazine">Vidya E-Magazine</a><a href="/recruitment">Recruitment</a></div>
-        <div className="footer-column footer-contact"><span className="footer-label">Find us</span><p><MapPin size={15} />{contactInfo.address || 'Athwalines, Surat, Gujarat, India'}</p><a href={`tel:${(contactInfo.phone || '').replace(/[^\d+]/g, '')}`}><Phone size={15} />{contactInfo.phone || collegeInfo.top_phone || 'College office'}</a><a href={`mailto:${email}`}><Mail size={15} />{email}</a><small>{contactInfo.office_hours || ''}</small></div>
+        <div className="footer-column footer-contact"><span className="footer-label">Find us</span><p><MapPin size={15} />{address}</p><a href={`tel:${phone}`}><Phone size={15} />{phone}</a><a href={`mailto:${email}`}><Mail size={15} />{email}</a><small>{contactInfo.office_hours || ''}</small></div>
       </div>
       <div className="footer-bottom"><div className="shell"><span>© {new Date().getFullYear()} {collegeInfo.copyright_text || CAMPUS_NAME}. All rights reserved.</span><span>Vidyamandir Society · Surat, Gujarat</span></div></div>
     </footer>
