@@ -187,7 +187,7 @@ function Header({ collegeInfo = {}, contactInfo = {}, navigation = [] }) {
               <strong>{COLLEGE_NAME}</strong>
             </span>
           </a>
-          <a className="apply-button" href="/about/college/courses">Explore academics <ArrowUpRight size={15} /></a>
+          <a className="apply-button" href="https://gcas.gujgov.edu.in/" target="_blank" rel="noopener noreferrer">Admission Inquiry <ArrowUpRight size={15} /></a>
           <button
             type="button"
             className={`menu-toggle ${menuOpen ? 'is-open' : ''}`}
