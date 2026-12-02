@@ -503,6 +503,79 @@ function NoticeCard({ items = [], title, icon: Icon = CalendarDays, accent = fal
   );
 }
 
+function CampusGallerySlider({ images }) {
+  const fallbackImages = [
+    { title: 'Our campus', media_url: '/assets/hero-facade.jpg' },
+    { title: 'Campus life', media_url: '/assets/campus-seminar.jpg' },
+  ];
+  const slides = images.length ? images : fallbackImages;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    setActive(0);
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (slides.length < 2 || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 5000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, paused]);
+
+  const change = (step) => setActive((current) => (current + step + slides.length) % slides.length);
+
+  return (
+    <div
+      className="campus-carousel"
+      aria-label="Campus photo slider"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
+    >
+      <div className="campus-carousel-stage" aria-live="off">
+        {slides.map((image, index) => (
+          <a
+            className={`campus-carousel-slide ${index === active ? 'campus-carousel-slide-active' : ''}`}
+            href="/gallery"
+            key={image.id || image.title}
+            tabIndex={index === active ? 0 : -1}
+            aria-hidden={index !== active}
+          >
+            <img src={slideImageUrl(image.thumbnail_url || image.media_url)} alt={image.title} loading="lazy" />
+            <span className="campus-carousel-caption">
+              <small>Campus moments</small>
+              <strong>{image.title}</strong>
+            </span>
+          </a>
+        ))}
+      </div>
+      {slides.length > 1 && (
+        <div className="campus-carousel-controls">
+          <div className="campus-carousel-dots" aria-label="Choose a campus photo">
+            {slides.map((image, index) => (
+              <button
+                type="button"
+                key={image.id || image.title}
+                className={index === active ? 'active' : ''}
+                onClick={() => setActive(index)}
+                aria-label={`Show photo ${index + 1}: ${image.title}`}
+                aria-current={index === active ? 'true' : undefined}
+              />
+            ))}
+          </div>
+          <div className="campus-carousel-arrows">
+            <button type="button" onClick={() => change(-1)} aria-label="Previous campus photo"><ChevronLeft size={17} /></button>
+            <button type="button" onClick={() => change(1)} aria-label="Next campus photo"><ChevronRight size={17} /></button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function NoticeGallery({ site }) {
   const notices = asArray(site.notices);
   const gallery = asArray(site.gallery);
@@ -517,17 +590,7 @@ function NoticeGallery({ site }) {
           <NoticeCard title="Latest updates" items={latest} icon={Sparkles} accent emptyText="The latest news, events, and achievements from campus." />
           <div className="gallery-column">
             <div className="column-heading"><span className="column-icon"><ArrowUpRight size={15} /></span><h3>Campus moments</h3><a href="/gallery" aria-label="Explore the gallery"><ArrowUpRight size={16} /></a></div>
-            <div className="mini-gallery">
-              {(images.length ? images : [
-                { title: 'Our campus', media_url: `${BASE_PHOTO}hero-facade.jpg` },
-                { title: 'Campus life', media_url: `${BASE_PHOTO}campus-seminar.jpg` },
-              ]).map((image) => (
-                <a className="mini-gallery-item" href="/gallery" key={image.id || image.title}>
-                  <img src={image.thumbnail_url || image.media_url} alt={image.title} loading="lazy" />
-                  <span>{image.title}</span>
-                </a>
-              ))}
-            </div>
+            <CampusGallerySlider images={images} />
             <a className="text-link" href="/gallery">See campus life <ArrowRight size={14} /></a>
           </div>
         </div>
