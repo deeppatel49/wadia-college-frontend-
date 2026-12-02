@@ -98,7 +98,10 @@ img { display: block; max-width: 100%; }
 .hero-photo-active { opacity: 1; transform: scale(1); }
 .hero-content { position: relative; z-index: 1; min-height: inherit; display: flex; align-items: center; }
 .hero-content-minimal { justify-content: center; pointer-events: none; }
-.hero-motto { max-width: 90%; margin: 0; padding: 12px 26px; color: #fff8e9; border: 1px solid #fff8e982; border-radius: 6px; background: #12163370; box-shadow: 0 8px 28px #10101e30; font-family: "Noto Sans Gujarati", "Nirmala UI", var(--sans); font-size: clamp(26px, 4vw, 48px); font-weight: 700; line-height: 1.4; text-align: center; text-shadow: 0 2px 10px #10101eaa; backdrop-filter: blur(4px); }
+.hero-identity { width: min(920px, 100%); box-sizing: border-box; display: grid; justify-items: center; gap: clamp(9px, 1.3vw, 16px); padding: clamp(18px, 2.4vw, 30px) clamp(20px, 4vw, 52px); border: 1px solid #e7c982b8; border-radius: 12px; background: linear-gradient(135deg, #151e28e8, #241a2be0); box-shadow: 0 18px 48px #07182070, inset 0 1px 0 #ffffff32; text-align: center; backdrop-filter: blur(7px); }
+.hero .hero-college-name { max-width: 100%; margin: 0; color: #fff; font-family: var(--serif); font-size: clamp(25px, 3.25vw, 42px); font-weight: 700; letter-spacing: .005em; line-height: 1.16; text-shadow: 0 2px 12px #08080da8; text-wrap: balance; }
+.hero-college-name span { color: #e7c982; padding-inline: .14em; }
+.hero-motto { max-width: 100%; margin: 0; padding: 8px 0 0; color: #f2d38c; border-top: 1px solid #e7c98280; font-family: "Noto Sans Gujarati", "Nirmala UI", var(--sans); font-size: clamp(27px, 4vw, 44px); font-weight: 800; letter-spacing: .015em; line-height: 1.4; text-align: center; text-shadow: 0 2px 12px #08080de0; }
 .hero-copy { width: min(650px, 72%); padding: 58px 0 78px; animation: rise-in .7s ease both; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; }
@@ -599,7 +602,9 @@ img { display: block; max-width: 100%; }
   .nav-dropdown a { padding: 10px; color: #e4e2eb; border-color: #ffffff18; font-size: 10px; }
   .nav-dropdown a:hover { color: #e6cb8d; background: #ffffff09; }
   .hero { min-height: min(72svh, 710px); min-height: max(420px, min(72svh, 710px)); }
-  .hero-motto { padding: 10px 18px; font-size: clamp(24px, 6vw, 34px); }
+  .hero-identity { padding: 18px 22px; gap: 9px; }
+  .hero .hero-college-name { font-size: clamp(21px, 5vw, 30px); line-height: 1.2; }
+  .hero-motto { padding-top: 7px; font-size: clamp(23px, 6.2vw, 33px); }
   .hero-arrows { padding-inline: 10px; }
   .hero-arrows button { width: 36px; height: 36px; }
   .hero-indicators { bottom: 17px; }
