@@ -455,8 +455,6 @@ img { display: block; max-width: 100%; }
 .home-facilities-heading h2 { margin: 0; color: var(--navy); font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); font-weight: 400; }
 .home-facilities-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(165px, 205px); gap: 10px; }
 .home-facility-card { position: relative; min-width: 0; overflow: hidden; border-radius: 10px; background: #e4ded9; isolation: isolate; }
-.home-facility-card:first-child { grid-row: span 2; }
-.home-facility-card:nth-child(6) { grid-column: span 2; }
 .home-facility-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.65,.25,1), filter .3s; }
 .home-facility-card::after { position: absolute; inset: 30% 0 0; content: ''; background: linear-gradient(transparent, #131426bd); pointer-events: none; }
 .home-facility-card:hover img { transform: scale(1.055); filter: saturate(1.08); }
@@ -615,7 +613,6 @@ img { display: block; max-width: 100%; }
   .campus-carousel { min-height: 220px; }
   .home-facilities-section { padding: 48px 0 54px; }
   .home-facilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(145px, 175px); gap: 8px; }
-  .home-facility-card:first-child { grid-column: span 2; grid-row: span 1; }
   .home-facility-label { right: 11px; bottom: 11px; left: 11px; }
   .home-facility-label strong { font-size: 14px; }
   .content-section { padding: 59px 0; scroll-margin-top: 12px; }

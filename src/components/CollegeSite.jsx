@@ -608,14 +608,15 @@ function NoticeGallery({ site }) {
 
 function HomeFacilities({ gallery }) {
   const configuredFacilities = gallery.filter((item) =>
-    item.show_in_infra && item.is_published !== false && item.media_type !== 'reel' && item.media_type !== 'video'
+    item.show_in_infra && item.is_published !== false && item.media_type !== 'reel' && item.media_type !== 'video' && (item.thumbnail_url || item.media_url)
   );
   const fallbackFacilities = [
-    { title: 'Campus facade', media_url: '/assets/hero-facade.jpg' },
-    { title: 'College library', media_url: '/assets/infra-library.jpg' },
-    { title: 'Campus view', media_url: '/assets/hero-aerial.jpg' },
-    { title: 'Campus seminar', media_url: '/assets/campus-seminar.jpg' },
-    { title: 'Students on campus', media_url: '/assets/hero-students.jpg' },
+    { title: 'Canteen', media_url: '/assets/facility-canteen.jpg' },
+    { title: 'Auditorium', media_url: '/assets/facility-auditorium.jpg' },
+    { title: 'Classrooms', media_url: '/assets/facility-classrooms.jpg' },
+    { title: 'Sports ground', media_url: '/assets/facility-sports-ground.jpg' },
+    { title: 'College building', media_url: '/assets/facility-building.jpg' },
+    { title: 'Campus garden', media_url: '/assets/facility-garden.jpg' },
   ];
   const facilities = [
     ...configuredFacilities,
