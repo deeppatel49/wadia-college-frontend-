@@ -377,6 +377,7 @@ function CampusHero({ slides }) {
       ))}
       <div className="shell hero-content hero-content-minimal">
         <h1 className="sr-only">Vidyamandir Society’s Z.F. Wadia Women’s College and N.K. Jhota College of Commerce and Arts</h1>
+        <p className="hero-motto" lang="gu">સ્ત્રીશિક્ષા જગતારિણી</p>
       </div>
       <div className="hero-controls">
         <div className="hero-arrows">
